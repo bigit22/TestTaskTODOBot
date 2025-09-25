@@ -26,3 +26,4 @@ class EnumField:
 
 
 DatetimeNow = Annotated[datetime, mapped_column(server_default=func.now())]
+DatetimeNowUpdatable = Annotated[datetime, mapped_column(server_default=func.now(), onupdate=func.now())]
