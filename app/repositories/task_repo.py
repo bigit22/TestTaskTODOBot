@@ -1,5 +1,4 @@
 from datetime import datetime, timezone
-from functools import partial
 from typing import Optional, Sequence
 
 from sqlalchemy import select, update
@@ -45,7 +44,7 @@ class TaskRepo:
         stmt = (
             update(Task)
             .where(Task.id == task_id, Task.user_id == user_id, Task.status == TaskStatus.ACTIVE)
-            .values(status=TaskStatus.DONE, completed_at=partial(datetime.now, timezone.utc))
+            .values(status=TaskStatus.DONE, completed_at=datetime.now(timezone.utc))
             .execution_options(synchronize_session=False)
         )
         r = await self.session.execute(stmt)
