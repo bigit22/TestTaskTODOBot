@@ -27,6 +27,8 @@
 - create .env
 - then define it with db url and bot token (check `.env.example`)
 
+note: i use mysql but i'm almost sure it works with postgresql 
+
 ---
 
 ### run it finally
